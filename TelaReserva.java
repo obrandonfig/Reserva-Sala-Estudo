@@ -33,7 +33,6 @@ public class TelaReserva {
         painel.add(labelSituacao);
         painel.add(labelContador);
 
-        // Evento do botao Reservar: captura o texto e pede a operacao a sala
         botaoReservar.addActionListener(evento -> {
             String aluno = campoAluno.getText();
             boolean sucesso = sala.reservar(aluno);
@@ -49,7 +48,6 @@ public class TelaReserva {
             atualizarInterface();
         });
 
-        // Evento do botao Liberar: pede a operacao a sala
         botaoLiberar.addActionListener(evento -> {
             boolean sucesso = sala.liberar();
 
@@ -69,7 +67,6 @@ public class TelaReserva {
         janela.setVisible(true);
     }
 
-    // Mostra na tela o estado atual do objeto SalaEstudo
     private void atualizarInterface() {
         if (sala.isDisponivel()) {
             labelSituacao.setText("Situação: disponível");
@@ -79,7 +76,6 @@ public class TelaReserva {
 
         labelContador.setText("Reservas realizadas: " + sala.getReservasRealizadas());
 
-        // Desafio adicional: so melhora a experiencia, a regra continua na sala
         botaoReservar.setEnabled(sala.isDisponivel());
         botaoLiberar.setEnabled(!sala.isDisponivel());
     }
