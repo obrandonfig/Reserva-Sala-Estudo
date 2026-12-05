@@ -14,7 +14,6 @@ public class SalaEstudo {
         this.reservasRealizadas = 0;
     }
 
-    // Regra: so reserva se a sala estiver disponivel e o aluno for informado
     public boolean reservar(String aluno) {
         if (!disponivel) {
             return false;
@@ -28,7 +27,6 @@ public class SalaEstudo {
         return true;
     }
 
-    // Regra: so libera se a sala estiver ocupada
     public boolean liberar() {
         if (disponivel) {
             return false;
